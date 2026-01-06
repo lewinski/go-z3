@@ -47,8 +47,16 @@ func (ctx *Context) GT(l, r *Expr) *Expr {
 	return ctx.wrap(C.Z3_mk_gt(ctx.c, l.ast, r.ast))
 }
 
+func (ctx *Context) GE(l, r *Expr) *Expr {
+	return ctx.wrap(C.Z3_mk_ge(ctx.c, l.ast, r.ast))
+}
+
 func (ctx *Context) LT(l, r *Expr) *Expr {
 	return ctx.wrap(C.Z3_mk_lt(ctx.c, l.ast, r.ast))
+}
+
+func (ctx *Context) LE(l, r *Expr) *Expr {
+	return ctx.wrap(C.Z3_mk_le(ctx.c, l.ast, r.ast))
 }
 
 func (ctx *Context) And(args ...*Expr) *Expr {
